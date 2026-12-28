@@ -1,0 +1,26 @@
+version: 1
+checks:
+  # A real export is at least 10 KB; a stub placeholder is not.
+  - id: chart-file
+    type: file
+    path: out/chart.png
+    size: { min: 10kb, max: 2mb }
+
+  # The export is the right size, has real content, and matches the approved baseline.
+  - id: chart-rendered
+    type: image
+    path: out/chart.png
+    width: 1200
+    height: 630
+    min_colors: 24
+    luma: { min: 0.05, max: 0.55 }
+    regions:
+      - name: plot
+        box: [0.06, 0.22, 0.88, 0.66]
+        min_colors: 16
+      - name: bars
+        box: [0.08, 0.5, 0.84, 0.35]
+        min_colors: 8
+    diff:
+      baseline: baselines/chart.png
+      max_diff: 0.02

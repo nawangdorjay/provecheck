@@ -1,0 +1,17 @@
+{
+  "name": "provecheck",
+  "description": "Agents say \"done\". Make them prove it with numbers, not vibes. Declarative PASS/FAIL checks over images, video, files, commands, data and PDFs.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Nawang Dorjay"
+  },
+  "homepage": "https://github.com/Nawang-Dorjay/provecheck",
+  "repository": "https://github.com/Nawang-Dorjay/provecheck",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "verification",
+    "testing",
+    "visual-regression"
+  ]
+}

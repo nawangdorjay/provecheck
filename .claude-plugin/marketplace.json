@@ -1,0 +1,14 @@
+{
+  "name": "provecheck",
+  "owner": {
+    "name": "Nawang Dorjay"
+  },
+  "plugins": [
+    {
+      "name": "provecheck",
+      "source": "./",
+      "description": "Agents say \"done\". Make them prove it with numbers, not vibes.",
+      "version": "0.1.0"
+    }
+  ]
+}

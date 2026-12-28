@@ -1,0 +1,48 @@
+version: 1
+checks:
+  # 1. The migration command claims success and says how many rows it moved.
+  - id: migrate-runs
+    type: command
+    run: node migrate.mjs
+    exit_code: 0
+    stdout:
+      contains: ["Migrated 48 rows"]
+      not_contains: ["Done.", "ERROR"]
+
+  # 2. The output file agrees with the claim.
+  - id: customers-count
+    type: data
+    path: out/customers.json
+    assert:
+      - path: "$.rows"
+        equals: 48
+      - path: "$.invalid"
+        equals: 0
+      - path: "$.items"
+        length: 48
+      - path: "$.items[0].id"
+        equals: 1
+      - path: "$.items[47].id"
+        equals: 48
+
+  # 3. Spot-check data quality: emails and money survived the trip.
+  - id: customers-quality
+    type: data
+    path: out/customers.json
+    assert:
+      - path: "$.items[0].email"
+        matches: "^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$"
+      - path: "$.items[47].email"
+        matches: "^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$"
+      - path: "$.summary.total_amount"
+        gt: 0
+      - path: "$.summary.by_plan.pro"
+        gte: 1
+
+  # 4. The human-readable report has real content and no pending markers.
+  - id: migration-report
+    type: text
+    path: out/migration-report.txt
+    lines: { min: 8 }
+    contains: ["rows migrated: 48", "rows invalid: 0"]
+    not_contains: ["TODO", "pending"]

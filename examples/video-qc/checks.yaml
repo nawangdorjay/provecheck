@@ -1,0 +1,23 @@
+version: 1
+checks:
+  - id: video-file
+    type: file
+    path: out/demo.mp4
+    size: { min: 8kb, max: 10mb }
+
+  - id: video-quality
+    type: video
+    path: out/demo.mp4
+    duration: { min: 2.5, max: 4 }
+    frames:
+      - at: 0.5
+        min_colors: 24
+        luma: { min: 0.05, max: 0.85 }
+      - at: 2.0
+        min_colors: 24
+    # The frames and duration can all look fine while the video is frozen.
+    # motion compares two timestamps and requires at least 5% of pixels to change.
+    motion:
+      from: 0.3
+      to: 2.4
+      min_diff: 0.05

@@ -1,0 +1,53 @@
+{
+  "name": "provecheck",
+  "version": "0.1.0",
+  "description": "Agents say done. Make them prove it with numbers, not vibes. Declarative PASS/FAIL checks over images, video, files, commands, data and PDFs.",
+  "type": "module",
+  "bin": {
+    "provecheck": "bin/provecheck.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "docs",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/demos.js",
+    "hero": "node scripts/hero.js"
+  },
+  "keywords": [
+    "agent-skills",
+    "ai-agents",
+    "verification",
+    "testing",
+    "visual-regression",
+    "claude-code",
+    "codex",
+    "opencode",
+    "cursor",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "Nawang Dorjay",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nawang-Dorjay/provecheck.git"
+  },
+  "homepage": "https://github.com/Nawang-Dorjay/provecheck#readme",
+  "dependencies": {
+    "sharp": "^0.35.6",
+    "unpdf": "^3.1.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "ffmpeg-static": "^5.3.0"
+  }
+}
