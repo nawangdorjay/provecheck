@@ -5,7 +5,7 @@
 **AI 智能体说"完成了"。让它拿数字来证明——而不是凭感觉。**
 
 [![npm](https://img.shields.io/npm/v/provecheck.svg)](https://www.npmjs.com/package/provecheck)
-[![CI](https://github.com/Nawang-Dorjay/provecheck/actions/workflows/ci.yml/badge.svg)](https://github.com/Nawang-Dorjay/provecheck/actions/workflows/ci.yml)
+[![CI](https://github.com/NDorjay/provecheck/actions/workflows/ci.yml/badge.svg)](https://github.com/NDorjay/provecheck/actions/workflows/ci.yml)
 [![node](https://img.shields.io/badge/node-%3E%3D22-3c873a.svg)](https://nodejs.org)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -118,7 +118,7 @@ npx provecheck skills install
 **Claude Code 插件：**
 
 ```bash
-claude plugin marketplace add Nawang-Dorjay/provecheck
+claude plugin marketplace add NDorjay/provecheck
 claude plugin install provecheck@provecheck
 ```
 
@@ -189,7 +189,7 @@ claude plugin install provecheck@provecheck
 也可以直接使用仓库自带的 composite Action：
 
 ```yaml
-- uses: Nawang-Dorjay/provecheck@v0.1.0
+- uses: NDorjay/provecheck@v0.1.0
   with:
     args: --only "chart-*"        # 可选；也支持 spec: path/to/checks.yaml
 ```
