@@ -7,8 +7,8 @@ let cached;
 
 export function ffmpegMissingMessage() {
   return (
-    'ffmpeg not found. Install ffmpeg (https://ffmpeg.org/download.html), ' +
-    'install the binary with "npm i -g ffmpeg-static", or set PROVECHECK_FFMPEG to its path.'
+    'ffmpeg not found. Install ffmpeg (https://ffmpeg.org/download.html), set PROVECHECK_FFMPEG to the ffmpeg binary path, ' +
+    'or — if provecheck is a dependency of this project — add the optional package with "npm i -D ffmpeg-static".'
   );
 }
 

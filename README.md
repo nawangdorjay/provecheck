@@ -4,7 +4,7 @@
 
 [![npm](https://img.shields.io/npm/v/provecheck.svg)](https://www.npmjs.com/package/provecheck)
 [![CI](https://github.com/Nawang-Dorjay/provecheck/actions/workflows/ci.yml/badge.svg)](https://github.com/Nawang-Dorjay/provecheck/actions/workflows/ci.yml)
-[![node](https://img.shields.io/badge/node-%3E%3D18.17-3c873a.svg)](https://nodejs.org)
+[![node](https://img.shields.io/badge/node-%3E%3D22-3c873a.svg)](https://nodejs.org)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![skill](https://img.shields.io/badge/agent%20skill-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20CLI%20%C2%B7%20OpenCode-8957e5.svg)](#use-it-with-your-coding-agent)
 
@@ -270,10 +270,12 @@ npm install -g provecheck      # or globally
 npm install -D provecheck      # or pinned in a project
 ```
 
-Requires Node.js **18.17+**. Image checks use [`sharp`](https://sharp.pixelplumbing.com/) and
+Requires Node.js **22 or newer** (Node 22 / 24 LTS). Image checks use [`sharp`](https://sharp.pixelplumbing.com/) and
 PDF text uses [`unpdf`](https://github.com/unjs/unpdf), so they work out of the box with no
-system libraries. Video checks additionally need `ffmpeg`: install it system-wide, set
-`PROVECHECK_FFMPEG` to its path, or `npm i -g ffmpeg-static`.
+system libraries. Video checks additionally need `ffmpeg`: install it system-wide
+(`winget install Gyan.FFmpeg`, `brew install ffmpeg`, `apt install ffmpeg`, or from
+[ffmpeg.org](https://ffmpeg.org/download.html)), set `PROVECHECK_FFMPEG` to its path, or — if
+provecheck is a dependency of your project — `npm i -D ffmpeg-static`.
 
 ## Limitations, honestly
 

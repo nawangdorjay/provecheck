@@ -215,6 +215,51 @@ checks:
   assert.match(listed.stdout, /alpha-two/);
 });
 
+test('a directory argument finds checks.yaml inside it', (t) => {
+  const dir = tmpDir(t);
+  write(dir, 'project/out/a.txt', 'hello\n');
+  write(dir, 'project/checks.yaml', 'version: 1\nchecks:\n  - { id: a, type: file, path: out/a.txt }\n');
+  write(dir, 'empty/readme.txt', 'nothing here');
+  const ok = runCli(['project'], { cwd: dir });
+  assert.equal(ok.status, 0);
+  assert.match(ok.stdout, /provecheck \d+\.\d+\.\d+ · project\/checks\.yaml/);
+  const bad = runCli(['empty'], { cwd: dir });
+  assert.equal(bad.status, 2);
+  assert.match(bad.stderr, /no checks\.yaml in empty/);
+});
+
+test('check-level errors render as ERROR rows and count as failures', (t) => {
+  const dir = tmpDir(t);
+  write(
+    dir,
+    'checks.yaml',
+    `version: 1
+checks:
+  - id: picture
+    type: image
+    path: out/nope.png
+    width: 10
+  - id: fine
+    type: text
+    path: checks.yaml
+    contains: "picture"
+`,
+  );
+  const r = runCli([], { cwd: dir });
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /\n {2}ERROR {2}picture/);
+  assert.match(r.stdout, /file not found: out\/nope\.png/);
+  assert.match(r.stdout, /1 passed, 1 failed/);
+
+  const j = runCli(['--json'], { cwd: dir });
+  const report = JSON.parse(j.stdout);
+  assert.equal(report.checks[0].error, 'file not found: out/nope.png');
+  assert.equal(report.checks[0].assertions.length, 0);
+  assert.equal(report.failures[0].assertion, null);
+  assert.equal(report.checks_passed, 1);
+  assert.equal(report.checks_failed, 1);
+});
+
 test('--update-baseline works end to end', async (t) => {
   const dir = tmpDir(t);
   await writePng(path.join(dir, 'out/hero.png'), 120, 80, stripes);

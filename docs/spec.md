@@ -186,7 +186,8 @@ Decoding and metrics:
 ## `video`
 
 Requires an `ffmpeg` binary. Resolution order: `PROVECHECK_FFMPEG` (or `FFMPEG_PATH`) →
-optional `ffmpeg-static` package if installed → `ffmpeg` on `PATH`.
+optional `ffmpeg-static` package if resolvable from the installed `provecheck` (works when both
+are dependencies of the same project: `npm i -D provecheck ffmpeg-static`) → `ffmpeg` on `PATH`.
 If none is found the check errors with installation instructions.
 
 ```yaml

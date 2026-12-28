@@ -4,6 +4,7 @@ import { parseSize, formatBytes } from '../src/lib/sizes.js';
 import { formatValue, truncate, deepEqual, isPlainObject } from '../src/lib/values.js';
 import { parsePath, getPath } from '../src/lib/jsonpath.js';
 import { rangeExpected, rangeCheck } from '../src/checks/ranges.js';
+import { nodeVersionError, nodeMajor, MIN_NODE_MAJOR } from '../src/lib/node-version.js';
 
 test('parseSize understands numbers and units', () => {
   assert.equal(parseSize(0), 0);
@@ -74,6 +75,16 @@ test('getPath resolves values and reports missing paths', () => {
   assert.equal(getPath(doc, '$.rows.nested').found, false);
   assert.equal(getPath(doc, '$.rows.toString').found, false);
   assert.equal(getPath(doc, '$.a..b').found, false);
+});
+
+test('nodeVersionError requires Node 22+', () => {
+  assert.equal(MIN_NODE_MAJOR, 22);
+  assert.equal(nodeMajor('22.24.0'), 22);
+  assert.equal(nodeVersionError('22.0.0'), null);
+  assert.equal(nodeVersionError('24.22.3'), null);
+  assert.match(nodeVersionError('20.20.2'), /requires Node\.js 22 or newer \(you are running 20\.20\.2\)/);
+  assert.match(nodeVersionError('18.20.8'), /requires Node\.js 22 or newer/);
+  assert.notEqual(nodeVersionError('not-a-version'), null);
 });
 
 test('range helpers format and evaluate bounds', () => {

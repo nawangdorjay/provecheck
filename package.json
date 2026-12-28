@@ -16,10 +16,11 @@
     "LICENSE"
   ],
   "engines": {
-    "node": ">=18.17"
+    "node": ">=22"
   },
   "scripts": {
     "test": "node --test",
+    "prepublishOnly": "npm test",
     "demo": "node scripts/demos.js",
     "hero": "node scripts/hero.js"
   },

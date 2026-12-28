@@ -7,6 +7,7 @@ import { renderTerminal } from './report.js';
 import { setColor, bold, dim, red, green } from './lib/color.js';
 import { readSkill, installSkills, resolveHosts, listHostTargets } from './skills.js';
 import { starterSpec } from './starter.js';
+import { nodeVersionError } from './lib/node-version.js';
 
 const require = createRequire(import.meta.url);
 const pkg = require('../package.json');
@@ -240,6 +241,11 @@ async function cmdRun(positionals, opts, io) {
 }
 
 export async function main(argv, io = { stdout: process.stdout, stderr: process.stderr }) {
+  const versionErr = nodeVersionError();
+  if (versionErr) {
+    io.stderr.write(`provecheck: ${versionErr}\n`);
+    return 2;
+  }
   const parsed = parseArgs(argv);
   if (parsed.error) {
     io.stderr.write(red('provecheck: ') + parsed.error + '\n' + dim('Run "provecheck --help" for usage.') + '\n');

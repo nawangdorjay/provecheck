@@ -95,7 +95,7 @@ Top level: `version: 1`, `checks: [ ... ]`, optional `cwd: <dir>` (base director
   matches: "^# Changelog"
   not_matches: "\\bWIP\\b"
 
-# video — duration, sampled frames, motion (needs ffmpeg or ffmpeg-static)
+# video — duration, sampled frames, motion (needs ffmpeg on PATH, PROVECHECK_FFMPEG, or a local ffmpeg-static)
 - id: promo
   type: video
   path: out/promo.mp4

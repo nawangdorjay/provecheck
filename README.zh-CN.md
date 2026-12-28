@@ -6,7 +6,7 @@
 
 [![npm](https://img.shields.io/npm/v/provecheck.svg)](https://www.npmjs.com/package/provecheck)
 [![CI](https://github.com/Nawang-Dorjay/provecheck/actions/workflows/ci.yml/badge.svg)](https://github.com/Nawang-Dorjay/provecheck/actions/workflows/ci.yml)
-[![node](https://img.shields.io/badge/node-%3E%3D18.17-3c873a.svg)](https://nodejs.org)
+[![node](https://img.shields.io/badge/node-%3E%3D22-3c873a.svg)](https://nodejs.org)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ![provecheck 运行前后对比](docs/hero.png)
@@ -262,9 +262,11 @@ npm install -g provecheck      # 全局安装
 npm install -D provecheck      # 或固定在项目里
 ```
 
-需要 Node.js **18.17+**。图片检查使用 [`sharp`](https://sharp.pixelplumbing.com/)，PDF 文本提取
+需要 Node.js **22 及以上**（Node 22 / 24 LTS）。图片检查使用 [`sharp`](https://sharp.pixelplumbing.com/)，PDF 文本提取
 使用 [`unpdf`](https://github.com/unjs/unpdf)，开箱即用，无需系统库。视频检查额外需要
-`ffmpeg`：系统安装、把 `PROVECHECK_FFMPEG` 指向其路径，或者 `npm i -g ffmpeg-static`。
+`ffmpeg`：系统安装（`winget install Gyan.FFmpeg`、`brew install ffmpeg`、`apt install ffmpeg`，
+或从 [ffmpeg.org](https://ffmpeg.org/download.html) 下载）、把 `PROVECHECK_FFMPEG` 指向其路径，
+或者在安装了 provecheck 的项目里执行 `npm i -D ffmpeg-static`。
 
 ## 局限（如实告知）
 

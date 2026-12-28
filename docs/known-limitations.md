@@ -35,9 +35,11 @@ Honest notes on what `provecheck` does not do yet (and where it might surprise y
 
 ## Video
 
-- Requires **ffmpeg** (or the `ffmpeg-static` npm package, or `PROVECHECK_FFMPEG`).
-  `ffmpeg-static` is only a devDependency of this repo — install it yourself
-  (`npm i -g ffmpeg-static`) or install ffmpeg system-wide.
+- Requires **ffmpeg** on `PATH`, or `PROVECHECK_FFMPEG` pointing at the binary, or the optional
+  `ffmpeg-static` npm package installed in the **same project** as provecheck
+  (`npm i -D provecheck ffmpeg-static`). Note that `npm i -g ffmpeg-static` does not put an
+  `ffmpeg` command on your `PATH` — install ffmpeg system-wide instead
+  (`winget install Gyan.FFmpeg`, `brew install ffmpeg`, `apt install ffmpeg`, or download it).
 - Duration is parsed from ffmpeg's human-readable `Duration:` line (centisecond precision).
   Videos without a duration header (some raw streams) are not supported.
 - Frame extraction uses input seeking (`-ss` before `-i`), which is fast but not frame-exact
@@ -82,8 +84,10 @@ Honest notes on what `provecheck` does not do yet (and where it might surprise y
 
 ## Platforms
 
-- Developed and CI-tested on Node 18, 22 and 24 on Linux, macOS and Windows. Other Node
-  versions and platforms are not tested.
+- Requires **Node.js 22+** (CI-tested on Node 22 and 24 on Linux, macOS and Windows). Node 18
+  and 20 lack the global `Iterator` helpers that PDF.js (via `unpdf`) uses, so PDF checks cannot
+  work there; on older Node the CLI exits immediately with a version error. Other Node versions
+  and platforms are not tested.
 - `sharp` ships prebuilt binaries for common platforms; unusual architectures (some ARM Linux
   distros) may need to build `sharp` themselves.
 - Skill install paths were verified against vendor docs in October 2026 (Claude Code, Codex,
