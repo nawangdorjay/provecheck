@@ -186,6 +186,14 @@ claude plugin install provecheck@provecheck
 - run: npx provecheck              # 任何 FAIL 退出码 1，规格错误退出码 2
 ```
 
+也可以直接使用仓库自带的 composite Action：
+
+```yaml
+- uses: Nawang-Dorjay/provecheck@v0.1.0
+  with:
+    args: --only "chart-*"        # 可选；也支持 spec: path/to/checks.yaml
+```
+
 - 把基线（`baselines/*.png`）和规格文件一起提交；只在改动是预期内的时候运行
   `npx provecheck --update-baseline`，并把基线变化当作普通资源一样审查。
 - `--only "chart-*"` 在迭代时只跑一部分检查（逗号分隔，支持 `*` 通配）。

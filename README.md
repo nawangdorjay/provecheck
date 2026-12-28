@@ -191,6 +191,14 @@ through tests. `provecheck` verifies the artifact itself with the numbers your u
 - run: npx provecheck              # exits 1 on any FAIL, 2 on a bad spec
 ```
 
+Or as a step with the bundled composite action:
+
+```yaml
+- uses: Nawang-Dorjay/provecheck@v0.1.0
+  with:
+    args: --only "chart-*"        # optional; spec: path/to/checks.yaml also supported
+```
+
 - Commit baselines (`baselines/*.png`) alongside the spec; refresh them deliberately with
   `npx provecheck --update-baseline` and review the diff like any other asset.
 - `--only "chart-*"` runs a subset while iterating; `--only` accepts comma-separated patterns

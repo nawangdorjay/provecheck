@@ -1,0 +1,27 @@
+name: provecheck
+description: Agents say "done". Make them prove it with numbers, not vibes.
+author: Nawang Dorjay
+branding:
+  icon: check-circle
+  color: green
+
+inputs:
+  spec:
+    description: Path to checks.yaml (defaults to auto-detection in the workspace)
+    required: false
+    default: ''
+  args:
+    description: Extra arguments for provecheck (for example --only "chart-*")
+    required: false
+    default: ''
+  version:
+    description: provecheck version to run
+    required: false
+    default: latest
+
+runs:
+  using: composite
+  steps:
+    - name: provecheck
+      shell: bash
+      run: npx --yes "provecheck@${{ inputs.version }}" ${{ inputs.spec }} ${{ inputs.args }}
