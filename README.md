@@ -211,6 +211,10 @@ This repository practices what it preaches: CI runs provecheck on its own demos 
 and Windows (`npm run demo`), asserting that every broken artifact **fails** and every fixed one
 **passes**.
 
+Releases: pushing a `v*` tag runs [`.github/workflows/publish.yml`](.github/workflows/publish.yml),
+which tests, runs the demos and publishes with npm **trusted publishing (OIDC)** — no long-lived
+npm token — so every release carries automatic provenance.
+
 ## Demos
 
 Three runnable examples in [`examples/`](examples) — each one is "agent claims done → provecheck

@@ -204,6 +204,10 @@ claude plugin install provecheck@provecheck
 本仓库自己就是最好的例子：CI 在 Linux、macOS、Windows 上对自带示例运行 provecheck
 （`npm run demo`），断言每个"坏产物"必须**失败**、每个修好的产物必须**通过**。
 
+发布：推送 `v*` 标签会触发 [`.github/workflows/publish.yml`](.github/workflows/publish.yml)，
+先跑测试和示例，再通过 npm **可信发布（OIDC）** 发布——不需要长期 npm token——每次发布都自带
+provenance 证明。
+
 ## 示例
 
 [`examples/`](examples) 里有三个可直接运行的示例，每个都是"智能体说完成了 → provecheck 不同意
