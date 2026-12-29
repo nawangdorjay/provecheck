@@ -1,7 +1,7 @@
 export function starterSpec() {
   return `# provecheck — agents say "done". Make them prove it — with numbers, not vibes.
 # Run:  npx provecheck
-# Docs: https://github.com/NDorjay/provecheck
+# Docs: https://github.com/nawangdorjay/provecheck
 version: 1
 checks:
   - id: spec-exists

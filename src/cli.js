@@ -50,7 +50,7 @@ CHECK TYPES
 EXIT CODES
   0 all checks passed   1 at least one check failed   2 usage or spec error
 
-Docs: https://github.com/NDorjay/provecheck
+Docs: https://github.com/nawangdorjay/provecheck
 `;
 }
 

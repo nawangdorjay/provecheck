@@ -3,7 +3,7 @@
 **Agents say "done". Make them prove it — with numbers, not vibes.**
 
 [![npm](https://img.shields.io/npm/v/provecheck.svg)](https://www.npmjs.com/package/provecheck)
-[![CI](https://github.com/NDorjay/provecheck/actions/workflows/ci.yml/badge.svg)](https://github.com/NDorjay/provecheck/actions/workflows/ci.yml)
+[![CI](https://github.com/nawangdorjay/provecheck/actions/workflows/ci.yml/badge.svg)](https://github.com/nawangdorjay/provecheck/actions/workflows/ci.yml)
 [![node](https://img.shields.io/badge/node-%3E%3D22-3c873a.svg)](https://nodejs.org)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![skill](https://img.shields.io/badge/agent%20skill-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20CLI%20%C2%B7%20OpenCode-8957e5.svg)](#use-it-with-your-coding-agent)
@@ -120,7 +120,7 @@ Gemini CLI and OpenCode.)
 **Claude Code plugin:**
 
 ```bash
-claude plugin marketplace add NDorjay/provecheck
+claude plugin marketplace add nawangdorjay/provecheck
 claude plugin install provecheck@provecheck
 ```
 
@@ -194,7 +194,7 @@ through tests. `provecheck` verifies the artifact itself with the numbers your u
 Or as a step with the bundled composite action:
 
 ```yaml
-- uses: NDorjay/provecheck@v0.1.0
+- uses: nawangdorjay/provecheck@v0.1.0
   with:
     args: --only "chart-*"        # optional; spec: path/to/checks.yaml also supported
 ```

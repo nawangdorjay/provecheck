@@ -40,9 +40,9 @@
   "author": "Nawang Dorjay",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/NDorjay/provecheck.git"
+    "url": "git+https://github.com/nawangdorjay/provecheck.git"
   },
-  "homepage": "https://github.com/NDorjay/provecheck#readme",
+  "homepage": "https://github.com/nawangdorjay/provecheck#readme",
   "dependencies": {
     "sharp": "^0.35.6",
     "unpdf": "^3.1.0",
