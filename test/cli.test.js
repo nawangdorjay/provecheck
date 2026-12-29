@@ -300,6 +300,8 @@ test('skills install, list, print', (t) => {
   const text = fs.readFileSync(claude, 'utf8');
   assert.match(text, /^---\nname: provecheck\ndescription: "Prove work with numbers/);
   assert.match(text, /provecheck --json/);
+  assert.equal(text.includes('\r'), false, 'installed SKILL.md must use LF line endings on every platform');
+  assert.equal(runCli(['skills', 'print'], { cwd: dir }).stdout.includes('\r'), false);
 
   const custom = runCli(['skills', 'install', '--dir', 'my-skills'], { cwd: dir });
   assert.equal(custom.status, 0);

@@ -11,8 +11,10 @@ export function skillDir() {
   return path.resolve(__dirname, '..', 'skills', SKILL_NAME);
 }
 
+const LF = (text) => text.replace(/\r\n?/g, '\n');
+
 export function readSkill() {
-  return fs.readFileSync(path.join(skillDir(), 'SKILL.md'), 'utf8');
+  return LF(fs.readFileSync(path.join(skillDir(), 'SKILL.md'), 'utf8'));
 }
 
 /**
@@ -116,7 +118,11 @@ export function installSkills({ hosts = [], project = false, dir = null, cwd = p
   for (const d of dests) {
     const destDir = path.dirname(d.file);
     fs.mkdirSync(destDir, { recursive: true });
-    for (const f of files) fs.copyFileSync(path.join(src, f), path.join(destDir, f));
+    for (const f of files) {
+      // Write LF line endings on every platform: SKILL.md parsers expect Unix newlines,
+      // and a Windows git checkout may have handed us CRLF.
+      fs.writeFileSync(path.join(destDir, f), LF(fs.readFileSync(path.join(src, f), 'utf8')));
+    }
   }
   return dests;
 }
