@@ -1,11 +1,13 @@
 ---
 name: provecheck
-description: "Prove work with numbers, not vibes. Use when a task produces or changes an artifact that can be verified — images, charts, screenshots, video, PDFs, exports, JSON/YAML data, generated files, build output, migrations — or when the user asks to verify, check, or prove that something works. Also use before claiming a task is done: write checks.yaml, run npx provecheck, fix failures until PASS, and show the PASS table as evidence."
+description: "Prove work with numbers, not vibes. Use when a task produces or changes an artifact that can be verified — images, charts, screenshots, video, PDFs, exports, JSON/YAML data, generated files, build output, migrations — or when the user asks to verify, check, or prove that something works. Also use before claiming a task is done: write checks.yaml, run provecheck, fix failures until PASS, and show the PASS table as evidence."
 ---
 
 # provecheck — make your work provable
 
 `provecheck` is a small CLI. You write a declarative `checks.yaml`; it prints a PASS/FAIL table where every FAIL shows the **actual value** and the **expected value**, and exits 1. You read the failures, fix the artifact, and run it again until it exits 0. The final table is your proof.
+
+> Running it: use `provecheck …` if the command is installed (for example `npm i -g git+https://github.com/nawangdorjay/provecheck.git`). If it is not installed, run it straight from GitHub with the same arguments: `npx github:nawangdorjay/provecheck …` (for example `npx github:nawangdorjay/provecheck --json`).
 
 **The rule: never weaken a check to make it pass.** Fix the artifact, not the threshold. Do not lower `min_colors`, raise `max_diff`, loosen `luma`, delete failing checks, or run `--update-baseline` to hide an unintended change — baselines are only updated when the user approves the new output. If you are about to change a threshold, say so and explain why.
 
@@ -18,7 +20,7 @@ description: "Prove work with numbers, not vibes. Use when a task produces or ch
    - a frozen video fails `motion`
    - a wrong count or status fails `data` assertions
    - a command that "succeeded" while printing an error fails `stdout` rules
-2. **Run it:** `npx provecheck` (or `npx provecheck path/to/checks.yaml`; add `--json` when you want to parse the result).
+2. **Run it:** `provecheck` (or `provecheck path/to/checks.yaml`; add `--json` when you want to parse the result).
 3. **Read the failures.** Each line says `check-id · field = actual, expected X`. Fix the code or the artifact that produced it.
 4. **Repeat until exit code 0.** Then paste the final PASS summary line in your reply and point to the spec — that table is the receipt the user asked for.
 
@@ -133,11 +135,11 @@ Several operators on one path are allowed: `{ path: "$.rows", gte: 40, lte: 60 }
 
 ## Flags
 
-- `npx provecheck --json` → machine-readable report: `{ ok, passed, failed, failures: [{ check, message }], checks: [{ id, ok, assertions: [{ name, ok, actual, expected, message }] }] }`. Exit code is 1 on any failure, 2 on a bad spec or usage error.
-- `npx provecheck --only "chart-*"` → run only matching check ids while iterating.
-- `npx provecheck --list` → list check ids and types without running.
-- `npx provecheck --update-baseline` → **only** after the user approves the new output; copies the current image to each baseline path.
-- `npx provecheck init` → write a starter `checks.yaml`.
+- `provecheck --json` → machine-readable report: `{ ok, passed, failed, failures: [{ check, message }], checks: [{ id, ok, assertions: [{ name, ok, actual, expected, message }] }] }`. Exit code is 1 on any failure, 2 on a bad spec or usage error.
+- `provecheck --only "chart-*"` → run only matching check ids while iterating.
+- `provecheck --list` → list check ids and types without running.
+- `provecheck --update-baseline` → **only** after the user approves the new output; copies the current image to each baseline path.
+- `provecheck init` → write a starter `checks.yaml`.
 
 ## Checks that actually catch breakage
 

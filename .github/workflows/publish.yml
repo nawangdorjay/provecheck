@@ -10,9 +10,13 @@ name: publish
 #        Repository:           provecheck
 #        Workflow filename:    publish.yml
 #        Allowed actions:      npm publish  (and optionally npm dist-tag)
-#   3. From then on: bump the version, commit, tag vX.Y.Z and push the tag.
+#   3. In this repository: Settings → Secrets and variables → Actions → Variables → New variable
+#        NPM_PUBLISH_ENABLED = true
+#   4. From then on: bump the version, commit, tag vX.Y.Z and push the tag.
 #      This workflow runs the tests + demos, then `npm publish` authenticates via OIDC
 #      and npm attaches provenance automatically.
+#
+# Until NPM_PUBLISH_ENABLED is set, tag pushes skip the publish job instead of failing.
 
 on:
   push:
@@ -25,6 +29,7 @@ permissions:
 
 jobs:
   publish:
+    if: vars.NPM_PUBLISH_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6

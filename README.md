@@ -2,7 +2,7 @@
 
 **Agents say "done". Make them prove it — with numbers, not vibes.**
 
-[![npm](https://img.shields.io/npm/v/provecheck.svg)](https://www.npmjs.com/package/provecheck)
+[![release](https://img.shields.io/github/v/release/nawangdorjay/provecheck.svg)](https://github.com/nawangdorjay/provecheck/releases/latest)
 [![CI](https://github.com/nawangdorjay/provecheck/actions/workflows/ci.yml/badge.svg)](https://github.com/nawangdorjay/provecheck/actions/workflows/ci.yml)
 [![node](https://img.shields.io/badge/node-%3E%3D22-3c873a.svg)](https://nodejs.org)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -25,14 +25,23 @@ and the exit code stays `1` until they agree.
   Gemini CLI / Copilot / OpenCode to write checks, fix failures, and show the PASS table as proof
 - **CI-native** — documents pass/fail, `--json` report, baselines via `--update-baseline`
 
+> **Install from GitHub** (an npm registry release is pending):
+> ```bash
+> npm install -g git+https://github.com/nawangdorjay/provecheck.git
+> ```
+> That puts `provecheck` on your PATH, so every command below works as written. Without installing,
+> replace `provecheck` with `npx github:nawangdorjay/provecheck` (pin a release with
+> `npx github:nawangdorjay/provecheck#v0.1.0`).
+
 ## Quickstart
 
 ```bash
-npx provecheck init        # writes a starter checks.yaml
-npx provecheck             # runs it: 2 passed, 0 failed · PASS
+npm install -g git+https://github.com/nawangdorjay/provecheck.git   # once; or prefix with npx github:…
+provecheck init        # writes a starter checks.yaml
+provecheck             # runs it: 2 passed, 0 failed · PASS
 ```
 
-Add a few checks for whatever your agent produces, then run `npx provecheck`:
+Add a few checks for whatever your agent produces, then run `provecheck`:
 
 ```yaml
 version: 1
@@ -101,7 +110,7 @@ Full field reference: [docs/spec.md](docs/spec.md).
 ## Use it with your coding agent
 
 ```bash
-npx provecheck skills install
+provecheck skills install      # or, without a global install: npx github:nawangdorjay/provecheck skills install
 ```
 
 This copies the `provecheck` skill into the directories your agents already read:
@@ -110,10 +119,10 @@ This copies the `provecheck` skill into the directories your agents already read
 |---|---|
 | Claude Code | `~/.claude/skills/provecheck/SKILL.md` |
 | Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode | `~/.agents/skills/provecheck/SKILL.md` |
-| OpenCode (own config dir, optional) | `npx provecheck skills install --host opencode` |
+| OpenCode (own config dir, optional) | `provecheck skills install --host opencode` |
 
 `--project` installs into `.claude/skills` and `.agents/skills` in the current repo instead of
-your home directory; `--dir <path>` writes to anywhere else. `npx provecheck skills list` shows
+your home directory; `--dir <path>` writes to anywhere else. `provecheck skills list` shows
 every target path. (Verified against vendor docs for Claude Code, Codex, Cursor, Copilot,
 Gemini CLI and OpenCode.)
 
@@ -128,7 +137,7 @@ Then just ask your agent:
 
 > Build the chart export and **prove it with provecheck**.
 
-The skill teaches the loop — write checks first, do the work, run `npx provecheck`, read the
+The skill teaches the loop — write checks first, do the work, run `provecheck`, read the
 failures, fix the artifact, repeat until exit 0 — and one non-negotiable rule:
 **never weaken a check to make it pass.** Fix the artifact, not the threshold.
 
@@ -164,7 +173,7 @@ A few definitions that matter:
 |---|---|---|---|
 | Input | any artifact: images, video, PDFs, JSON/YAML, text, files, command output | a web app in a browser | vibes |
 | Verdict | deterministic numeric PASS/FAIL with actual vs expected | screenshots, pass/fail/cannot-tell | a paragraph |
-| Setup | `npx provecheck` | browser + app running + tool install | none |
+| Setup | `provecheck` | browser + app running + tool install | none |
 | Works in CI headless | yes | usually needs a browser | n/a |
 | Cost | zero | zero to API fees | trust |
 
@@ -179,7 +188,7 @@ through tests. `provecheck` verifies the artifact itself with the numbers your u
 1. **Write checks first** — 3–6 meaningful ones. A good threshold is one a broken artifact fails:
    a blank canvas fails `min_colors` and `luma`; a stub fails `size` and `lines`; a half-finished
    migration fails `rows`, `invalid`, `length`; a frozen render fails `motion`.
-2. **Run** `npx provecheck` (or `npx provecheck --json` to parse the report).
+2. **Run** `provecheck` (or `provecheck --json` to parse the report).
 3. **Read the failures** — `check-id · field = actual, expected X`.
 4. **Fix the artifact**, not the check. Re-run until exit code 0.
 5. **Paste the PASS summary** in the reply — that table is the receipt.
@@ -188,7 +197,7 @@ through tests. `provecheck` verifies the artifact itself with the numbers your u
 
 ```yaml
 - run: npm ci
-- run: npx provecheck              # exits 1 on any FAIL, 2 on a bad spec
+- run: npx github:nawangdorjay/provecheck   # exits 1 on any FAIL, 2 on a bad spec
 ```
 
 Or as a step with the bundled composite action:
@@ -200,7 +209,7 @@ Or as a step with the bundled composite action:
 ```
 
 - Commit baselines (`baselines/*.png`) alongside the spec; refresh them deliberately with
-  `npx provecheck --update-baseline` and review the diff like any other asset.
+  `provecheck --update-baseline` and review the diff like any other asset.
 - `--only "chart-*"` runs a subset while iterating; `--only` accepts comma-separated patterns
   with `*` wildcards.
 - `--json` returns the full report and per-assertion `actual` / `expected` / `message` — see
@@ -213,12 +222,16 @@ and Windows (`npm run demo`), asserting that every broken artifact **fails** and
 
 Releases: pushing a `v*` tag runs [`.github/workflows/publish.yml`](.github/workflows/publish.yml),
 which tests, runs the demos and publishes with npm **trusted publishing (OIDC)** — no long-lived
-npm token — so every release carries automatic provenance.
+npm token — so every release carries automatic provenance. The publish job stays skipped until the
+repository variable `NPM_PUBLISH_ENABLED=true` is set (after the one-time npm bootstrap and
+trusted-publisher setup described at the top of the workflow).
 
 ## Demos
 
 Three runnable examples in [`examples/`](examples) — each one is "agent claims done → provecheck
-disagrees → fix → provecheck agrees":
+disagrees → fix → provecheck agrees". The commands assume `provecheck` is installed globally from
+git (see [Install](#install)); without that, prefix each one with
+`npx github:nawangdorjay/provecheck`:
 
 | Demo | Broken state | What catches it |
 |---|---|---|
@@ -229,18 +242,18 @@ disagrees → fix → provecheck agrees":
 ```bash
 # demo 1 — the 2 KB export
 cd examples/chart-export
-node make.mjs --broken && npx provecheck      # 2 passed, 7 failed · FAIL
-node make.mjs && npx provecheck               # 9 passed, 0 failed · PASS
+node make.mjs --broken && provecheck      # 2 passed, 7 failed · FAIL
+node make.mjs && provecheck               # 9 passed, 0 failed · PASS
 
 # demo 2 — the migration receipt
 cd examples/migration
-MIGRATE_BROKEN=1 npx provecheck               # 6 passed, 12 failed · FAIL   (PowerShell: $env:MIGRATE_BROKEN='1'; npx provecheck)
-npx provecheck                                # 18 passed, 0 failed · PASS
+MIGRATE_BROKEN=1 provecheck               # 6 passed, 12 failed · FAIL   (PowerShell: $env:MIGRATE_BROKEN='1'; provecheck)
+provecheck                                # 18 passed, 0 failed · PASS
 
 # demo 3 — the frozen render (uses ffmpeg or ffmpeg-static)
 cd examples/video-qc
-node make.mjs --broken && npx provecheck      # 6 passed, 1 failed · FAIL
-node make.mjs && npx provecheck               # 7 passed, 0 failed · PASS
+node make.mjs --broken && provecheck      # 6 passed, 1 failed · FAIL
+node make.mjs && provecheck               # 7 passed, 0 failed · PASS
 ```
 
 Or run all of them at once: `npm run demo`.
@@ -268,11 +281,26 @@ A bad spec names the offending field, e.g.
 
 ## Install
 
+provecheck is distributed from GitHub (an npm registry release is pending). Any of these work today:
+
 ```bash
-npx provecheck                 # no install needed
-npm install -g provecheck      # or globally
-npm install -D provecheck      # or pinned in a project
+# run straight from GitHub without installing (pin a tag for reproducibility)
+npx github:nawangdorjay/provecheck#v0.1.0 init
+
+# install the command globally from git
+npm install -g git+https://github.com/nawangdorjay/provecheck.git
+
+# or install from the tarball attached to the v0.1.0 GitHub release
+npm install -g https://github.com/nawangdorjay/provecheck/releases/download/v0.1.0/provecheck-0.1.0.tgz
+
+# or clone and run it in place
+git clone https://github.com/nawangdorjay/provecheck.git && cd provecheck && npm ci
+node bin/provecheck.js --help
 ```
+
+Once the package is published to the npm registry, `npx provecheck` and `npm install -g provecheck`
+will work as well; `.github/workflows/publish.yml` already publishes `v*` tags via npm trusted
+publishing (OIDC).
 
 Requires Node.js **22 or newer** (Node 22 / 24 LTS). Image checks use [`sharp`](https://sharp.pixelplumbing.com/) and
 PDF text uses [`unpdf`](https://github.com/unjs/unpdf), so they work out of the box with no

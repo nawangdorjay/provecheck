@@ -20,3 +20,7 @@ First release.
   `npm run demo`, which dogfoods the CLI on the demos in both broken and fixed states.
 - Docs: `README.md`, `README.zh-CN.md`, `docs/spec.md`, `docs/known-limitations.md`.
 - Requires Node.js 22+ (PDF.js via `unpdf` needs global `Iterator` helpers).
+- Distributed from GitHub while the npm registry release is pending: `npx github:nawangdorjay/provecheck`,
+  `npm install -g git+https://github.com/nawangdorjay/provecheck.git`, or the `provecheck-0.1.0.tgz`
+  asset on the `v0.1.0` GitHub release. `.github/workflows/publish.yml` publishes future `v*` tags
+  with npm trusted publishing (OIDC) once `NPM_PUBLISH_ENABLED=true` is set.

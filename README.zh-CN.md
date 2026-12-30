@@ -4,7 +4,7 @@
 
 **AI 智能体说"完成了"。让它拿数字来证明——而不是凭感觉。**
 
-[![npm](https://img.shields.io/npm/v/provecheck.svg)](https://www.npmjs.com/package/provecheck)
+[![release](https://img.shields.io/github/v/release/nawangdorjay/provecheck.svg)](https://github.com/nawangdorjay/provecheck/releases/latest)
 [![CI](https://github.com/nawangdorjay/provecheck/actions/workflows/ci.yml/badge.svg)](https://github.com/nawangdorjay/provecheck/actions/workflows/ci.yml)
 [![node](https://img.shields.io/badge/node-%3E%3D22-3c873a.svg)](https://nodejs.org)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -25,14 +25,23 @@ JSON、文本文件、命令输出，并且对照"在任何人开始眯眼看图
   Gemini CLI / Copilot / OpenCode 写检查、修问题、把 PASS 表格当作证据贴给你
 - **为 CI 而生** —— 文档化的通过/失败结果、`--json` 报告、`--update-baseline` 管理基线
 
+> **从 GitHub 安装**（npm 官方仓库的发布尚未开放）：
+> ```bash
+> npm install -g git+https://github.com/nawangdorjay/provecheck.git
+> ```
+> 安装后 `provecheck` 就在 PATH 上，下面所有命令都可以直接照抄。不想全局安装的话，把
+> `provecheck` 换成 `npx github:nawangdorjay/provecheck` 即可（用
+> `npx github:nawangdorjay/provecheck#v0.1.0` 可以锁定版本）。
+
 ## 快速开始
 
 ```bash
-npx provecheck init        # 生成一份 checks.yaml 模板
-npx provecheck             # 运行：2 passed, 0 failed · PASS
+npm install -g git+https://github.com/nawangdorjay/provecheck.git   # 装一次；或用 npx github:… 代替
+provecheck init        # 生成一份 checks.yaml 模板
+provecheck             # 运行：2 passed, 0 failed · PASS
 ```
 
-针对智能体产出的东西加上几条检查，再运行 `npx provecheck`：
+针对智能体产出的东西加上几条检查，再运行 `provecheck`：
 
 ```yaml
 version: 1
@@ -101,7 +110,7 @@ FAILURES
 ## 配合编程智能体使用
 
 ```bash
-npx provecheck skills install
+provecheck skills install      # 未全局安装时：npx github:nawangdorjay/provecheck skills install
 ```
 
 这条命令会把 `provecheck` 技能复制到各家智能体本来就会读取的目录：
@@ -110,10 +119,10 @@ npx provecheck skills install
 |---|---|
 | Claude Code | `~/.claude/skills/provecheck/SKILL.md` |
 | Codex、Cursor、Gemini CLI、GitHub Copilot、OpenCode | `~/.agents/skills/provecheck/SKILL.md` |
-| OpenCode（独立配置目录，可选） | `npx provecheck skills install --host opencode` |
+| OpenCode（独立配置目录，可选） | `provecheck skills install --host opencode` |
 
 `--project` 安装到当前仓库的 `.claude/skills` 和 `.agents/skills`；`--dir <path>` 可写入任意
-目录。`npx provecheck skills list` 会列出所有目标路径。
+目录。`provecheck skills list` 会列出所有目标路径。
 
 **Claude Code 插件：**
 
@@ -126,7 +135,7 @@ claude plugin install provecheck@provecheck
 
 > 把图表导出做出来，并且用 provecheck **证明给我看**。
 
-技能会教智能体完整的循环——先写检查、再干活、运行 `npx provecheck`、读失败信息、修产物、
+技能会教智能体完整的循环——先写检查、再干活、运行 `provecheck`、读失败信息、修产物、
 重复直到退出码为 0——以及一条不可协商的规则：**绝不为了让检查通过而放宽阈值**。
 要修的是产物，不是阈值。
 
@@ -160,7 +169,7 @@ claude plugin install provecheck@provecheck
 |---|---|---|---|
 | 输入 | 任意产物：图片、视频、PDF、JSON/YAML、文本、文件、命令输出 | 浏览器里运行的 Web 应用 | 感觉 |
 | 结论 | 确定性的数字 PASS/FAIL，附实际值与期望值 | 截图、pass/fail/cannot-tell | 一段小作文 |
-| 配置 | `npx provecheck` | 浏览器 + 运行中的应用 + 安装工具 | 无 |
+| 配置 | `provecheck` | 浏览器 + 运行中的应用 + 安装工具 | 无 |
 | CI 无头运行 | 可以 | 通常需要浏览器 | 不适用 |
 | 费用 | 零 | 零到 API 费用 | 靠信任 |
 
@@ -174,7 +183,7 @@ claude plugin install provecheck@provecheck
 1. **先写检查** —— 3 到 6 条有意义的检查即可。好的阈值应该让"坏产物"必然失败：空白画布过不了
    `min_colors` 和 `luma`；空壳文件过不了 `size` 和 `lines`；半截迁移过不了 `rows`、`invalid`、
    `length`；冻结的渲染过不了 `motion`。
-2. **运行** `npx provecheck`（需要结构化结果时用 `npx provecheck --json`）。
+2. **运行** `provecheck`（需要结构化结果时用 `provecheck --json`）。
 3. **读失败信息** —— `check-id · 字段 = 实际值, expected 期望值`。
 4. **修产物**，不是修检查。重复直到退出码为 0。
 5. **回复里贴上 PASS 汇总行** —— 这张表就是你交给用户的凭据。
@@ -183,7 +192,7 @@ claude plugin install provecheck@provecheck
 
 ```yaml
 - run: npm ci
-- run: npx provecheck              # 任何 FAIL 退出码 1，规格错误退出码 2
+- run: npx github:nawangdorjay/provecheck   # 任何 FAIL 退出码 1，规格错误退出码 2
 ```
 
 也可以直接使用仓库自带的 composite Action：
@@ -195,7 +204,7 @@ claude plugin install provecheck@provecheck
 ```
 
 - 把基线（`baselines/*.png`）和规格文件一起提交；只在改动是预期内的时候运行
-  `npx provecheck --update-baseline`，并把基线变化当作普通资源一样审查。
+  `provecheck --update-baseline`，并把基线变化当作普通资源一样审查。
 - `--only "chart-*"` 在迭代时只跑一部分检查（逗号分隔，支持 `*` 通配）。
 - `--json` 返回完整报告，每条断言都有 `actual` / `expected` / `message`，详见
   [docs/spec.md](docs/spec.md#json-report)。
@@ -206,12 +215,14 @@ claude plugin install provecheck@provecheck
 
 发布：推送 `v*` 标签会触发 [`.github/workflows/publish.yml`](.github/workflows/publish.yml)，
 先跑测试和示例，再通过 npm **可信发布（OIDC）** 发布——不需要长期 npm token——每次发布都自带
-provenance 证明。
+provenance 证明。发布任务默认跳过，直到仓库变量 `NPM_PUBLISH_ENABLED=true` 被设置（在完成一次性的
+npm 引导发布和可信发布者配置之后，步骤见 workflow 文件头部的注释）。
 
 ## 示例
 
 [`examples/`](examples) 里有三个可直接运行的示例，每个都是"智能体说完成了 → provecheck 不同意
-→ 修复 → provecheck 同意"：
+→ 修复 → provecheck 同意"。下面的命令假设已从 git 全局安装了 `provecheck`（见"安装"）；没有安装的话，
+把每个 `provecheck` 换成 `npx github:nawangdorjay/provecheck` 即可：
 
 | 示例 | "坏"的状态 | 被什么抓住 |
 |---|---|---|
@@ -222,18 +233,18 @@ provenance 证明。
 ```bash
 # 示例 1 —— 2KB 的"导出图"
 cd examples/chart-export
-node make.mjs --broken && npx provecheck      # 2 passed, 7 failed · FAIL
-node make.mjs && npx provecheck               # 9 passed, 0 failed · PASS
+node make.mjs --broken && provecheck      # 2 passed, 7 failed · FAIL
+node make.mjs && provecheck               # 9 passed, 0 failed · PASS
 
 # 示例 2 —— 迁移回执
 cd examples/migration
-MIGRATE_BROKEN=1 npx provecheck               # 6 passed, 12 failed · FAIL   (PowerShell: $env:MIGRATE_BROKEN='1'; npx provecheck)
-npx provecheck                                # 18 passed, 0 failed · PASS
+MIGRATE_BROKEN=1 provecheck               # 6 passed, 12 failed · FAIL   (PowerShell: $env:MIGRATE_BROKEN='1'; provecheck)
+provecheck                                # 18 passed, 0 failed · PASS
 
 # 示例 3 —— 冻结的渲染（需要 ffmpeg 或 ffmpeg-static）
 cd examples/video-qc
-node make.mjs --broken && npx provecheck      # 6 passed, 1 failed · FAIL
-node make.mjs && npx provecheck               # 7 passed, 0 failed · PASS
+node make.mjs --broken && provecheck      # 6 passed, 1 failed · FAIL
+node make.mjs && provecheck               # 7 passed, 0 failed · PASS
 ```
 
 一次跑完全部：`npm run demo`。
@@ -260,11 +271,25 @@ provecheck skills print            把 SKILL.md 打印到标准输出
 
 ## 安装
 
+provecheck 目前通过 GitHub 分发（npm 官方仓库的发布尚未开放），以下任意一种方式都可以立即使用：
+
 ```bash
-npx provecheck                 # 无需安装
-npm install -g provecheck      # 全局安装
-npm install -D provecheck      # 或固定在项目里
+# 不安装，直接从 GitHub 运行（建议锁定版本 tag）
+npx github:nawangdorjay/provecheck#v0.1.0 init
+
+# 从 git 全局安装命令
+npm install -g git+https://github.com/nawangdorjay/provecheck.git
+
+# 或者安装 v0.1.0 GitHub Release 附带的 tarball
+npm install -g https://github.com/nawangdorjay/provecheck/releases/download/v0.1.0/provecheck-0.1.0.tgz
+
+# 或者克隆后在原地运行
+git clone https://github.com/nawangdorjay/provecheck.git && cd provecheck && npm ci
+node bin/provecheck.js --help
 ```
+
+等包发布到 npm 官方仓库之后，`npx provecheck` 和 `npm install -g provecheck` 也会同样可用；
+`.github/workflows/publish.yml` 已经配置好在推送 `v*` 标签时通过 npm 可信发布（OIDC）自动发布。
 
 需要 Node.js **22 及以上**（Node 22 / 24 LTS）。图片检查使用 [`sharp`](https://sharp.pixelplumbing.com/)，PDF 文本提取
 使用 [`unpdf`](https://github.com/unjs/unpdf)，开箱即用，无需系统库。视频检查额外需要

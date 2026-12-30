@@ -122,7 +122,7 @@ function cmdInit(args, opts, io) {
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(target, starterSpec());
   io.stdout.write(green('created ') + displayPath(target) + '\n');
-  io.stdout.write(dim('next: edit it, then run "npx provecheck"') + '\n');
+  io.stdout.write(dim('next: edit it, then run "provecheck" (or: npx github:nawangdorjay/provecheck)') + '\n');
   return 0;
 }
 

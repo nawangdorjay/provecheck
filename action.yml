@@ -15,13 +15,13 @@ inputs:
     required: false
     default: ''
   version:
-    description: provecheck version to run
+    description: Git tag of provecheck to run (for example v0.1.0)
     required: false
-    default: latest
+    default: v0.1.0
 
 runs:
   using: composite
   steps:
     - name: provecheck
       shell: bash
-      run: npx --yes "provecheck@${{ inputs.version }}" ${{ inputs.spec }} ${{ inputs.args }}
+      run: npx --yes "github:nawangdorjay/provecheck#${{ inputs.version }}" ${{ inputs.spec }} ${{ inputs.args }}
