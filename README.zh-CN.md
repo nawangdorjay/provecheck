@@ -8,6 +8,7 @@
 [![CI](https://github.com/nawangdorjay/provecheck/actions/workflows/ci.yml/badge.svg)](https://github.com/nawangdorjay/provecheck/actions/workflows/ci.yml)
 [![node](https://img.shields.io/badge/node-%3E%3D22-3c873a.svg)](https://nodejs.org)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![listed in agentic-awesome-skills](https://img.shields.io/badge/listed%20in-agentic--awesome--skills-1f6feb.svg)](https://github.com/sickn33/agentic-awesome-skills)
 
 ![provecheck 运行前后对比](docs/hero.png)
 
@@ -123,6 +124,9 @@ provecheck skills install      # 未全局安装时：npx github:nawangdorjay/pr
 
 `--project` 安装到当前仓库的 `.claude/skills` 和 `.agents/skills`；`--dir <path>` 可写入任意
 目录。`provecheck skills list` 会列出所有目标路径。
+
+本技能也已收录进 [`sickn33/agentic-awesome-skills`](https://github.com/sickn33/agentic-awesome-skills)
+（56k★、4,000+ 技能），条目名 `provecheck`，分类 `testing`。
 
 **Claude Code 插件：**
 

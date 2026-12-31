@@ -7,6 +7,7 @@
 [![node](https://img.shields.io/badge/node-%3E%3D22-3c873a.svg)](https://nodejs.org)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![skill](https://img.shields.io/badge/agent%20skill-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20CLI%20%C2%B7%20OpenCode-8957e5.svg)](#use-it-with-your-coding-agent)
+[![listed in agentic-awesome-skills](https://img.shields.io/badge/listed%20in-agentic--awesome--skills-1f6feb.svg)](https://github.com/sickn33/agentic-awesome-skills)
 
 ![provecheck before and after](docs/hero.png)
 
@@ -125,6 +126,9 @@ This copies the `provecheck` skill into the directories your agents already read
 your home directory; `--dir <path>` writes to anywhere else. `provecheck skills list` shows
 every target path. (Verified against vendor docs for Claude Code, Codex, Cursor, Copilot,
 Gemini CLI and OpenCode.)
+
+The skill is also listed in [`sickn33/agentic-awesome-skills`](https://github.com/sickn33/agentic-awesome-skills)
+(56k★, 4,000+ skills) as `provecheck` in the `testing` category.
 
 **Claude Code plugin:**
 
